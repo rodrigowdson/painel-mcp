@@ -1,6 +1,6 @@
 # Wireshark MCP — Painel Web Blue Team & Radar LAN
 
-Painel web local-first (`127.0.0.1:4173`) integrado à pasta `Wireshark-MCP`, inspirado nos projetos **painel-lan-mcp** e **PAINEL_WSHARK**.
+Painel web local-first (`127.0.0.1:4173`) integrado ao `Wireshark-MCP`.
 
 Combina **Radar LAN ativo** (Camada 2/3/4) com **triagem Blue Team baseada em evidências** e integração opcional via JSON-RPC `stdio` com o servidor `wireshark-mcp` (`tshark`).
 
