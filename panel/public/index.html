@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireshark MCP — Painel Web &amp; Radar LAN</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="brand-row">
+          <span class="brand-dot"></span>
+          <h1>Wireshark MCP — Painel Blue Team &amp; Radar LAN</h1>
+        </div>
+        <p id="env-subtitle" class="subtitle">Verificando interface local e status do Wireshark MCP...</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="mcp-badge" class="pill pill-muted">MCP: verificando...</span>
+        <button id="btn-scan-quick" class="btn">Atualizar (ARP)</button>
+        <button id="btn-scan-full" class="btn btn-primary">Radar LAN (/24)</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner">Aguardando ação. Clique em <strong>Radar LAN (/24)</strong> para mapear a sub-rede.</div>
+
+    <section class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Dispositivos Ativos</div><div class="kpi-value">-</div><div class="kpi-sub">Aguardando varredura</div></div>
+      <div class="kpi-card"><div class="kpi-label">Computadores / Hosts</div><div class="kpi-value">-</div><div class="kpi-sub">Estações e servidores</div></div>
+      <div class="kpi-card"><div class="kpi-label">Roteadores / APs</div><div class="kpi-value">-</div><div class="kpi-sub">Gateways identificados</div></div>
+      <div class="kpi-card"><div class="kpi-label">Achados Blue Team</div><div class="kpi-value">-</div><div class="kpi-sub">Confirmados e candidatos</div></div>
+    </section>
+
+    <section class="grid-main">
+      <div class="card">
+        <div class="card-header">
+          <h2>Radar Topológico 360°</h2>
+          <span class="muted small">Centro: Gateway • Meio: Computadores • Borda: Dispositivos / MAC Privado</span>
+        </div>
+        <div class="radar-wrap">
+          <canvas id="radar-canvas" width="460" height="360"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Triagem Blue Team (Evidências)</h2>
+          <span class="muted small">Clique em um achado para abrir a gaveta forense</span>
+        </div>
+        <div id="findings-list" class="findings-list">
+          <div class="empty-state">Execute o Radar LAN para gerar a triagem baseada em evidências.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Dispositivos Mapeados</h2>
+        <div class="filters">
+          <input id="search-input" type="search" placeholder="Filtrar IP, MAC, porta..." />
+          <select id="role-filter">
+            <option value="all">Todos os perfis</option>
+            <option value="computer">Computadores</option>
+            <option value="router">Roteadores / APs</option>
+            <option value="this_host">Este Host</option>
+            <option value="mobile_or_random_mac">MAC Randomizado</option>
+            <option value="device">Outros Dispositivos</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>IP / Hostname</th>
+              <th>Perfil</th>
+              <th>MAC / Fabricante</th>
+              <th>Camada 2/3</th>
+              <th>Portas TCP Abertas</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="hosts-tbody">
+            <tr><td colspan="6" class="empty-state">Nenhum dado coletado ainda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header"><h2>Verificação Manual de Host</h2></div>
+        <form id="verify-form" class="verify-form">
+          <input id="verify-ip" type="text" placeholder="IP (ex: 192.168.101.1)" required />
+          <input id="verify-ports" type="text" placeholder="Portas (ex: 21,22,23,80,443,3389)" />
+          <button type="submit" class="btn btn-primary">Verificar IP</button>
+        </form>
+        <pre id="verify-output">Clique em "Verificar" na tabela ou informe um IP acima.</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Ambiente Local &amp; Portas (ss -tuln)</h2></div>
+        <div id="local-env-box" class="kv-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <aside id="evidence-drawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Gaveta Forense de Evidências</h3>
+      <button id="drawer-close" class="btn btn-sm">Fechar</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

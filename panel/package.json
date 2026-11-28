@@ -1,0 +1,15 @@
+{
+  "name": "wireshark-mcp-panel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Painel Web Blue Team e Radar LAN local-first integrado ao Wireshark MCP.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
